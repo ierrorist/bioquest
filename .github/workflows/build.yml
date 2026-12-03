@@ -54,10 +54,12 @@ jobs:
           node-version: 20
 
       - name: Install & Build Web App
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
         run: |
           npm install --legacy-peer-deps
+          mkdir -p public/assets
+          cp -n *.jpg *.png src/*.jpg src/*.png assets/*.jpg assets/*.png public/ 2>/dev/null || true
+          cp -n *.jpg *.png src/*.jpg src/*.png assets/*.jpg assets/*.png public/assets/ 2>/dev/null || true
           npm run build
 
       - name: Build Windows Installer
