@@ -57,7 +57,7 @@ jobs:
       - name: Build Windows Installer
         run: |
           npm install --legacy-peer-deps --save-dev electron electron-builder
-          npx electron-builder --win
+          npx electron-builder --win --publish never
 
       - name: Upload Windows EXE
         uses: actions/upload-artifact@v4
