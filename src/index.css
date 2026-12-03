@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bq-forest: #176B4D;
+    --bq-forest-hover: #12563D;
+    --bq-mint: #DDF5E8;
+    --bq-canvas: #F7F8F3;
+    --bq-surface: #FFFFFF;
+    --bq-ink: #10241C;
+    --bq-muted: #4C6358;
+    --bq-border: rgba(23, 107, 77, 0.12);
+  }
+
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bq-canvas);
+    color: var(--bq-ink);
+  }
+
+  html[dir="rtl"] {
+    font-family: 'Vazirmatn', 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'DM Sans', sans-serif;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: 'Vazirmatn', 'Outfit', sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe bottom padding for mobile browsers with home indicator */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes bqFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bq-step-enter {
+  animation: bqFadeSlideUp 180ms ease-out both;
+}
