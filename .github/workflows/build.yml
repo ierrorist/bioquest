@@ -28,58 +28,9 @@ jobs:
         run: |
           npm install --legacy-peer-deps
           mkdir -p public/assets public/images
-          find . -maxdepth 4 -not -path '*/node_modules/*' -not -path '*/dist/*' -not -path '*/android/*' -not -path '*/.git/*' -not -path './public/*' \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -exec cp -n {} public/ \; -exec cp -n {} public/assets/ \; -exec cp -n {} public/images/ \;
-          find src -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.html" \) -exec sed -i -E 's|(["'\''])/(assets/|images/|course_|home\.)|\1./\2|g' {} +
+          find . -maxdepth 4 -not -path '*/node_modules/*' -not -path '*/dist/*' -not -path '*/android/*' -not -path '*/.git/*' -not -path './public/*' \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -exec cp -n {} public/ \; -exec cp -n {} public/assets/ \; -exec cp -n {} public/images/ \; 2>/dev/null || true
+          find src -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.html" \) -exec sed -i -E 's#(["'\''])/(assets/|images/|course_|home\.)#\1./\2#g' {} +
           npm run build
 
       - name: Build Android APK
         shell: bash
-        run: |
-          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
-          npx cap add android || true
-          mkdir -p assets
-          cp public/pwa-512x512.png assets/icon-only.png
-          cp public/pwa-512x512.png assets/icon-foreground.png
-          cp public/pwa-512x512.png assets/icon-background.png
-          cp public/pwa-512x512.png assets/splash.png
-          npx @capacitor/assets generate --android --iconBackgroundColor '#F7EBD5' --splashBackgroundColor '#F7EBD5'
-          npx cap sync android
-          echo 'dependencies { implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")) }' >> android/app/build.gradle
-          cd android && ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: BioQuest-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-
-  build-windows:
-    runs-on: windows-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install & Build Web App
-        shell: bash
-        run: |
-          npm install --legacy-peer-deps
-          mkdir -p public/assets public/images
-          find . -maxdepth 4 -not -path '*/node_modules/*' -not -path '*/dist/*' -not -path '*/android/*' -not -path '*/.git/*' -not -path './public/*' \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -exec cp -n {} public/ \; -exec cp -n {} public/assets/ \; -exec cp -n {} public/images/ \;
-          find src -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.html" \) -exec sed -i -E 's|(["'\''])/(assets/|images/|course_|home\.)|\1./\2|g' {} +
-          npm run build
-
-      - name: Build Windows Installer
-        run: |
-          npm install --legacy-peer-deps --save-dev electron electron-builder
-          npx electron-builder --win --publish never
-
-      - name: Upload Windows EXE
-        uses: actions/upload-artifact@v4
-        with:
-          name: BioQuest-Windows-EXE
-          path: dist/*.exe
