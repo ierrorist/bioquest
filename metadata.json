@@ -1,0 +1,6 @@
+{
+  "name": "BioQuest",
+  "description": "Mobile-first biology olympiad learning app with interactive lessons, quizzes, progress tracking, and bilingual RTL support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
