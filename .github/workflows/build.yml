@@ -32,6 +32,7 @@ jobs:
           mkdir -p assets
           cp public/pwa-512x512.png assets/icon-only.png
           cp public/pwa-512x512.png assets/icon-foreground.png
+          cp public/pwa-512x512.png assets/icon-background.png
           cp public/pwa-512x512.png assets/splash.png
           npx @capacitor/assets generate --android --iconBackgroundColor '#F7EBD5' --splashBackgroundColor '#F7EBD5'
           npx cap sync android
