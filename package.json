@@ -37,7 +37,7 @@
     ],
     "win": {
       "target": "nsis",
-      "icon": "public/favicon.ico"
+      "icon": "public/pwa-512x512.png"
     }
   }
 }
