@@ -22,12 +22,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Build Android APK
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
           npx cap add android || true
           npx cap sync android
           cd android && ./gradlew assembleDebug
@@ -50,12 +50,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Build Windows Installer
         run: |
-          npm install --save-dev electron electron-builder
+          npm install --legacy-peer-deps --save-dev electron electron-builder
           npx electron-builder --win
 
       - name: Upload Windows EXE
